@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
 import { AppliancePlanner } from "./components/AppliancePlanner";
 import { BillCard } from "./components/BillCard";
@@ -8,6 +8,7 @@ import { ThresholdNote } from "./components/ThresholdNote";
 import { UnitsInput } from "./components/UnitsInput";
 import { calculateBill, thresholdAdvice } from "./lib/bill";
 import { TARIFF } from "./lib/tariff";
+import { loadStoredUnits, pickInitialUnits, saveUnits, withUnits } from "./lib/urlState";
 
 const effective = new Date(TARIFF.effectiveFrom).toLocaleDateString("en-GB", {
   day: "numeric",
@@ -16,7 +17,16 @@ const effective = new Date(TARIFF.effectiveFrom).toLocaleDateString("en-GB", {
 });
 
 export default function App() {
-  const [units, setUnits] = useState(56);
+  const [units, setUnits] = useState(() =>
+    pickInitialUnits(window.location.search, loadStoredUnits()),
+  );
+
+  useEffect(() => {
+    const url = `${window.location.pathname}${withUnits(window.location.search, units)}${window.location.hash}`;
+    window.history.replaceState(null, "", url);
+    saveUnits(units);
+  }, [units]);
+
   const bill = calculateBill(units);
   const advice = thresholdAdvice(units);
 
