@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./App.css";
+import { AppliancePlanner } from "./components/AppliancePlanner";
 import { BillCard } from "./components/BillCard";
 import { BillCurve } from "./components/BillCurve";
 import { ThemeToggle } from "./components/ThemeToggle";
@@ -49,6 +50,10 @@ export default function App() {
           <div className="reveal" style={{ animationDelay: "90ms" }}>
             <BillCard bill={bill} />
           </div>
+        </section>
+
+        <section className="reveal" style={{ animationDelay: "130ms" }}>
+          <AppliancePlanner onTotal={setUnits} />
         </section>
 
         <section className="reveal" style={{ animationDelay: "170ms" }}>
