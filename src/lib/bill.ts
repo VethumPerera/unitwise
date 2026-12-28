@@ -17,6 +17,9 @@ export type Bill = {
   total: number;
 };
 
+/** Usage levels where the tariff structure changes. */
+export const THRESHOLDS = [30, 60, 90, 120, 180];
+
 export function pickCategory(units: number): Category {
   const found = TARIFF.categories.find(
     (c) => c.maxUnits === null || units <= c.maxUnits,
@@ -54,6 +57,33 @@ export function marginalCost(baseUnits: number, extraUnits: number): number {
 
 /** Next usage threshold where the bill structure gets more expensive, if any. */
 export function nextThreshold(units: number): number | null {
-  const limits = [30, 60, 90, 120, 180];
-  return limits.find((l) => units <= l) ?? null;
+  return THRESHOLDS.find((l) => units <= l) ?? null;
+}
+
+export type Advice =
+  | { kind: "near"; threshold: number; unitsLeft: number; jump: number }
+  | { kind: "over"; threshold: number; unitsOver: number; saving: number };
+
+/**
+ * Practical tip about the closest threshold within `window` units.
+ * "near": you are just under a threshold and crossing it costs a lot.
+ * "over": you just crossed one and cutting back would save money.
+ */
+export function thresholdAdvice(rawUnits: number, window = 10): Advice | null {
+  const units = Math.max(0, Math.round(rawUnits));
+  if (units === 0) return null;
+
+  const crossed = [...THRESHOLDS].reverse().find((t) => units > t);
+  if (crossed !== undefined && units - crossed <= window) {
+    const saving = calculateBill(units).total - calculateBill(crossed).total;
+    return { kind: "over", threshold: crossed, unitsOver: units - crossed, saving };
+  }
+
+  const next = nextThreshold(units);
+  if (next !== null && next - units <= window) {
+    const jump = calculateBill(next + 1).total - calculateBill(units).total;
+    return { kind: "near", threshold: next, unitsLeft: next - units, jump };
+  }
+
+  return null;
 }

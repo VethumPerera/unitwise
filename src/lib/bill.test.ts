@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateBill, marginalCost, nextThreshold, pickCategory } from "./bill";
+import { calculateBill, marginalCost, nextThreshold, pickCategory, thresholdAdvice } from "./bill";
 
 describe("pickCategory", () => {
   it("uses the low category up to 60 units", () => {
@@ -61,5 +61,21 @@ describe("helpers", () => {
   it("finds the next threshold", () => {
     expect(nextThreshold(45)).toBe(60);
     expect(nextThreshold(200)).toBeNull();
+  });
+});
+
+describe("thresholdAdvice", () => {
+  it("warns when just under 60 units", () => {
+    expect(thresholdAdvice(56)).toEqual({ kind: "near", threshold: 60, unitsLeft: 4, jump: 1260 - calculateBill(56).total });
+  });
+  it("shows the saving when just over 180 units", () => {
+    const advice = thresholdAdvice(185);
+    expect(advice).toMatchObject({ kind: "over", threshold: 180, unitsOver: 5 });
+    expect(advice && advice.kind === "over" && advice.saving).toBe(calculateBill(185).total - calculateBill(180).total);
+  });
+  it("stays quiet far from any threshold", () => {
+    expect(thresholdAdvice(45)).toBeNull();
+    expect(thresholdAdvice(250)).toBeNull();
+    expect(thresholdAdvice(0)).toBeNull();
   });
 });

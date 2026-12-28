@@ -1,32 +1,59 @@
-# React + TypeScript + Vite
+# UnitWise
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+![CI](https://github.com/VethumPerera/unitwise/actions/workflows/ci.yml/badge.svg)
 
-Currently, two official plugins are available:
+A small web app that works out your Sri Lanka electricity bill before it comes. Type in your units for the month and it shows how each tariff block is charged, warns you when you are close to a price jump, and plots the bill against units so you can see where the jumps are.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Live demo:** coming soon
 
-## React Compiler
+<!-- Add screenshots after deploying: docs/screenshot-dark.png and docs/screenshot-light.png -->
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the Oxlint configuration
+- Bill broken down by tariff block, with the fixed charge
+- Warning when you are within 10 units of a tariff cliff (30, 60, 90, 120, 180), or just past one
+- Bill vs units chart with the cliffs marked
+- Appliance planner: add watts, hours a day and days a month, and it fills in your units and shows which appliance costs the most
+- Shareable links (`?u=140`), and it remembers your last input
+- Dark and light themes
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Tariff
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+Uses the PUCSL domestic tariff effective 11 May 2026. All the rates live in `src/lib/tariff.ts`, so when the tariff changes that is the only file to update. The numbers are an estimate and leave out taxes and other adjustments.
+
+## Tech stack
+
+- React 19 and TypeScript
+- Vite
+- Vitest for tests
+- Oxlint
+- Plain CSS with OKLCH colour tokens, Geist and Instrument Serif fonts
+- GitHub Actions running lint, tests and build on every push and PR
+
+## Run it locally
+
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Other scripts:
+
+```bash
+npm test        # run the tests
+npm run lint    # lint
+npm run build   # type check and build
+```
+
+## Project layout
+
+```
+src/
+  lib/          bill maths, tariff data, appliance and URL helpers (with tests)
+  components/   UI pieces: units input, bill card, threshold note, chart, planner
+  App.tsx       page layout
+```
+
+## Author
+
+Vethum Perera · [GitHub](https://github.com/VethumPerera)

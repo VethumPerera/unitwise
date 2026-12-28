@@ -1,0 +1,136 @@
+.planner {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.planner__head h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.planner__head p {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.planner__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.planner__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 0.9fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.planner__field {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.planner__input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.planner__unit {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--faint);
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+
+.planner__field .planner__input {
+  padding-right: 48px;
+}
+
+.planner__remove {
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.planner__remove:hover {
+  color: var(--warn);
+}
+
+.planner__add {
+  justify-self: start;
+}
+
+.planner__result {
+  display: grid;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.planner__result p {
+  font-size: 0.95rem;
+}
+
+.planner__rank {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+
+.planner__rank li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .planner {
+    padding: 18px;
+  }
+
+  .planner__row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .planner__row > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .planner__remove {
+    justify-self: end;
+  }
+}
